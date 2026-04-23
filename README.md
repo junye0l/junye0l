@@ -33,7 +33,7 @@ _2025.12 ~ 진행중_ <br />
 __Study__
 
 _2025.08 ~ 2025.10_ <br />
-<a href="https://junye0l.github.io/core-javascript">core-javascript</a> **| <mark>코어 자바스크립트 북 스터디</mark>**
+<a href="https://www.junyeol.blog/blog">core-javascript</a> **| <mark>코어 자바스크립트 북 스터디</mark>**
 
 <br />
 
