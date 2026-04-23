@@ -21,6 +21,11 @@ _2025.10 ~ 2025.11_ <br />
 _2025.12 ~ 2026.02_ <br />
 <a href="https://github.com/yamoyo/yamoyo_FE">yamoyo</a> **| <mark>팀 프로젝트 시작에 필요한 결정을 재밌고 빠르게 끝내는 팀 초기 세팅 서비스</mark>**
 
+<br />
+
+_2026.04 ~ 진행중_ <br />
+<a href="https://github.com/finditem/infra-support">찾아줘!</a> **| <mark>지도 기반 분실물 등록 · 실시간 채팅으로 되찾는 플랫폼</mark>**
+
 ---
 
 __Personal Project__
