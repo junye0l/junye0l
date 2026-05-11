@@ -1,8 +1,17 @@
-![JavaScript](https://img.shields.io/badge/JavaScript-1F2937?style=for-the-badge&logo=javascript&logoColor=F7DF1E)<br/>
-![TypeScript](https://img.shields.io/badge/TypeScript-1F2937?style=for-the-badge&logo=typescript&logoColor=3178C6)<br/>
-![React](https://img.shields.io/badge/React-1F2937?style=for-the-badge&logo=react&logoColor=61DAFB)<br/>
-![Next.js](https://img.shields.io/badge/Next.js-1F2937?style=for-the-badge&logo=nextdotjs&logoColor=E5E7EB)<br/>
+<img
+  align="left"
+  width="190"
+  src="https://github-profile-toolkit.vercel.app//api/pokemon?user=junye0l&gen=gen1&starter=machop"
+  alt="My Pokemon"
+/>
+
+![JavaScript](https://img.shields.io/badge/JavaScript-1F2937?style=for-the-badge&logo=javascript&logoColor=F7DF1E) </br>
+![TypeScript](https://img.shields.io/badge/TypeScript-1F2937?style=for-the-badge&logo=typescript&logoColor=3178C6) </br>
+![React](https://img.shields.io/badge/React-1F2937?style=for-the-badge&logo=react&logoColor=61DAFB) </br>
+![Next.js](https://img.shields.io/badge/Next.js-1F2937?style=for-the-badge&logo=nextdotjs&logoColor=E5E7EB) </br>
 ![TailwindCSS](https://img.shields.io/badge/Tailwind-1F2937?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+
+<br clear="left"/>
 
 ---
 
