@@ -31,7 +31,7 @@ _2025.09 ~ 2025.10_ <br />
 __Personal Project__
 
 _2025.12 ~ 진행중_ <br />
-<a href="https://github.com/junye0l/badge-generator">badge-generator</a> **| <mark>바이브 코딩으로 제작한 깃허브 리드미 간편 꾸미기 서비스</mark>**
+<a href="https://github.com/junye0l/badge-generator">github-profile-toolkit</a> **| <mark>바이브 코딩으로 제작한 깃허브 리드미 간편 꾸미기 서비스</mark>**
 
 ---
 
