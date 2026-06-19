@@ -46,7 +46,7 @@ _2025.12 ~ 진행중_ <br />
 
 __Study__
 
-_2026.05 ~ 진행중_ <br />
+_2026.05 ~ 2026.06_ <br />
 <a href="https://github.com/DeepDive-FE/DeepDive-React">react-study-reference</a> **| <mark>모던 리액트 Deep Dive</mark>**
 
 
