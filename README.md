@@ -16,11 +16,11 @@ _2025.09 ~ 2025.10_ <br />
 
 __Personal Project__
 
-_2026.06 ~ 2026.06_ <br />
-<a href="https://github.com/finditem/QnA-Bot">QnA-Bot</a> **| <mark>Confluence 문서를 자동으로 수집하고 수집된 데이터를 바탕으로 질문에 답변해주는 Slack Bot</mark>**
-
 _2026.07 ~ 2026.07_ <br />
 <a href="https://github.com/finditem/Confluence-Auto-Write">Confluence-Auto-Write</a> **| <mark>Confluence 주간 회의록 페이지를 자동으로 생성/갱신 도구</mark>**
+
+_2026.06 ~ 2026.06_ <br />
+<a href="https://github.com/finditem/QnA-Bot">QnA-Bot</a> **| <mark>Confluence 문서를 자동으로 수집하고 수집된 데이터를 바탕으로 질문에 답변해주는 Slack Bot</mark>**
 
 _2025.12 ~ 진행중_ <br />
 <a href="https://github.com/junye0l/badge-generator">github-profile-toolkit</a> **| <mark>바이브 코딩으로 제작한 깃허브 리드미 간편 꾸미기 서비스</mark>**
