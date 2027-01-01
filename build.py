@@ -57,20 +57,22 @@ def font_css(weight, name, chars):
     return f"@font-face{{font-family:P;font-weight:{weight};src:url(data:font/woff2;base64,{base64.b64encode(buf.getvalue()).decode()})}}"
 
 def wrap(title, width):
-    """두 줄에 들어가는 가장 큰 크기. 안 되면 말줄임"""
-    for size in (30, 27, 24):
+    """두 줄에 들어가는 가장 큰 크기. 24px로도 안 되면 세 줄, 그래도 넘치면 단어 단위로 말줄임"""
+    for size, most in ((30, 2), (27, 2), (24, 2), (24, 3)):
         font = ImageFont.truetype(str(FONTS / "SemiBold.otf"), size, layout_engine=ImageFont.Layout.BASIC)
         lines = [""]
         for word in title.split():
             trial = (lines[-1] + " " + word).strip()
             if font.getlength(trial) <= width or not lines[-1]: lines[-1] = trial
             else: lines.append(word)
-        if len(lines) <= 2 and all(font.getlength(l) <= width for l in lines): return font, size, lines
-    lines = [lines[0], " ".join(lines[1:])]
+        if len(lines) <= most and all(font.getlength(l) <= width for l in lines): return font, size, lines
+    lines = lines[:most - 1] + [" ".join(lines[most - 1:])]
     for i, l in enumerate(lines):
         if font.getlength(l) > width:
+            full = l
             while font.getlength(l + "…") > width: l = l[:-1]
-            lines[i] = l + "…"
+            if full[len(l)] != " " and " " in l: l = l.rsplit(" ", 1)[0]
+            lines[i] = l.rstrip(" ,:;-–—·") + "…"
     return font, size, lines
 
 def dots_path(cells, x0=0):
