@@ -82,7 +82,7 @@ def dots_path(cells, x0=0):
 
 def user_dots(n, x, cy, w, h):
     # ponytail: 점 간격이 6보다 좁아지면(약 650명) 겹침. 그때 점 하나 = 10명으로 바꾸기
-    p = 26.0
+    p = 16.0
     while p > 6 and int(w / p) * max(1, int(h / p)) < n: p -= .5
     cols = int(w / p); rows = -(-n // cols)
     used = min(n, cols)
@@ -92,7 +92,7 @@ def user_dots(n, x, cy, w, h):
         cx, y = x + w - (used - c - .5) * p, cy + (r - (rows - 1) / 2) * p
         out.append(f'<circle class="u" cx="{cx:.1f}" cy="{y:.1f}" r="{p * .33:.1f}" fill="{ACCENTS[(c + 2 * r) % 5]}" '
                    f'style="animation-delay:{.4 + i * min(.09, 1.5 / n):.2f}s,{3 + c * p / 180:.2f}s"/>')
-    return "".join(out)
+    return "".join(out), x + w - used * p  # 점들, 물결이 시작하는 왼쪽 끝
 
 def build(items, users, theme):
     k, T = SKIN[theme], teams()
@@ -126,7 +126,8 @@ def build(items, users, theme):
             dust.append(f'<path class="d" d="{dots_path(cells, tx)}" style="--c:{ACCENTS[a]};--x:{rnd.randint(-46, 46)}px;--y:{rnd.randint(-52, 52)}px;animation-delay:{i * STEP + band * .035:.3f}s"/>')
         chars += it["source"] + team["desc"] + it["title"] + "…"
     label = f"지금 {users:,}명이 쓰고 있어요"; chars += label + "Tech Tab"
-    lw = ImageFont.truetype(str(FONTS / "SemiBold.otf"), 22).getlength(label)
+    f22 = ImageFont.truetype(str(FONTS / "SemiBold.otf"), 22)
+    lw = f22.getlength(label)
     css = font_css(600, "SemiBold", chars) + font_css(500, "Medium", chars) + f"""
 text{{font-family:P,sans-serif;font-weight:600;fill:{k['ink']};letter-spacing:-.01em}}.t text{{letter-spacing:0;font-kerning:none}}.n{{font-size:22px}}.s{{font-size:16px;font-weight:500;fill:{k['mute']}}}
 .d{{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round}}.w path{{stroke-linecap:round}}
@@ -138,17 +139,38 @@ text{{font-family:P,sans-serif;font-weight:600;fill:{k['ink']};letter-spacing:-.
 @keyframes m{{0%,{pct(.12)}{{opacity:0}}{pct(.35)},{pct(STEP - .1)}{{opacity:1}}{pct(STEP + .1)},to{{opacity:0}}}}
 @keyframes d{{0%{{opacity:0;transform:translate(var(--x),var(--y));animation-timing-function:cubic-bezier(.2,.7,.2,1)}}{pct(.3)}{{opacity:.9}}{pct(.7)}{{opacity:.75;transform:none;stroke:var(--c)}}{pct(.95)},{pct(STEP - .35)}{{opacity:0;transform:none;stroke:{k['ink']}}}{pct(STEP - .15)}{{opacity:.7;transform:none;animation-timing-function:cubic-bezier(.4,0,.8,.6)}}{pct(STEP + .3)},to{{opacity:0;transform:translate(var(--x),var(--y))}}}}
 .u{{transform-box:fill-box;transform-origin:center;animation:p .5s cubic-bezier(.2,1.5,.4,1) both,b 7s ease-in-out infinite}}
+.q{{animation:q 7s linear infinite}}.e{{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;opacity:0;animation:e 7s ease-in-out infinite}}
+@keyframes q{{0%,22%,to{{opacity:1}}3%,17%{{opacity:0}}}}
+@keyframes e{{0%,22%,to{{opacity:0;transform:none}}3%{{opacity:.9;transform:none}}9%{{opacity:.9;transform:translate(var(--x),var(--y))}}16%{{opacity:.9;transform:none}}}}
 @keyframes p{{from{{scale:0}}}}@keyframes b{{0%,10%,to{{translate:0 0}}5%{{translate:0 -5px}}}}
-@media(prefers-reduced-motion:reduce){{.w,.t,.d,.u,.r{{animation:none}}.f{{opacity:1}}}}"""
+@media(prefers-reduced-motion:reduce){{.w,.t,.d,.u,.r,.q,.e{{animation:none}}.f{{opacity:1}}}}"""
     alt = f"Tech Tab, {label}. AI 팀 새 글: " + ", ".join(f"{i['source']} {i['title']}" for i in items)
     cy = CARD_H + 44
+    dots, left = user_dots(users, 190, cy, W - 190 - lw - 20, 52)
+    # 문구를 글자마다 따로 놓고, 점 물결이 같은 속도(180px/초)로 닿는 순간 점으로 흩어졌다 모이게
+    wide = lambda t: f22.getlength(t) - .22 * len(t)  # 글자 간격 -.01em
+    x0 = W - 4 - wide(label); when = lambda x: 3 + (x - left) / 180
+    count = ""
+    for i, ch in enumerate(label):
+        x = x0 + wide(label[:i])
+        if ch != " ": count += f'<text x="{x:.1f}" y="{cy + 8}" class="n q" style="animation-delay:{when(x + wide(ch) / 2):.2f}s">{ch}</text>'
+    cols, rows = int(wide(label)) // PITCH + 2, 17
+    im = Image.new("L", (cols * PITCH, rows * PITCH)); dr = ImageDraw.Draw(im)
+    for i, ch in enumerate(label): dr.text((wide(label[:i]), 25), ch, font=f22, fill=255, anchor="ls")
+    px = im.resize((cols, rows), Image.BOX).load(); groups = {}
+    for r in range(rows):
+        for c in range(cols):
+            if px[c, r] > 95: groups.setdefault((c * PITCH // 14, rnd.randrange(5)), []).append((c, r))
+    for (band, a), cells in groups.items():
+        count += (f'<g transform="translate(0 {cy - 17})"><path class="e" d="{dots_path(cells, round(x0))}" style="--c:{ACCENTS[a]};--x:{rnd.randint(-16, 16)}px;--y:{rnd.randint(-15, 15)}px;'
+                  f'animation-delay:{when(x0 + band * 14 + 7):.2f}s"/></g>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(alt)}"><style>{css}</style>'
             f'<defs><linearGradient id="v"><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="c"><rect x="1" y="1" width="{W - 2}" height="{CARD_H - 2}" rx="14"/></clipPath><pattern id="o" x="{WHO}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="{k["off"]}"/></pattern></defs>'
             f'<g clip-path="url(#c)"><rect width="{W}" height="{CARD_H}" fill="{k["card"]}"/><rect x="{WHO}" width="{W - WHO}" height="{CARD_H}" fill="url(#o)"/>{"".join(who)}{"".join(names)}{"".join(dust)}{"".join(text)}</g>'
             f'<rect x="1" y="1" width="{W - 2}" height="{CARD_H - 2}" rx="14" fill="none" stroke="{k["line"]}" stroke-width="1.5"/>'
             f'<svg x="4" y="{cy - 17}" width="34" height="34" viewBox="0 0 128 128">{re.sub(r"</?svg[^>]*>", "", (REPO / "extension/design-src/icons/favicon-48.svg").read_text())}</svg>'
-            f'<text x="50" y="{cy + 8}" class="n">Tech Tab</text>{user_dots(users, 190, cy, W - 190 - lw - 20, 52)}'
-            f'<text x="{W - 4}" y="{cy + 8}" text-anchor="end" class="n">{label}</text></svg>')
+            f'<text x="50" y="{cy + 8}" class="n">Tech Tab</text>{dots}'
+            f'{count}</svg>')
 
 if __name__ == "__main__":
     assert parse_users('<span class="a">1,234</span><span class="b">사용자</span>') == 1234 and parse_users("x") is None
